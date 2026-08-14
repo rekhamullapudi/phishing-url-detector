@@ -1,0 +1,5 @@
+model,accuracy,precision,recall,f1,roc_auc,false_positive_rate,cv_accuracy_mean,cv_accuracy_std,latency_ms_per_url
+LogisticRegression,0.8125,0.812,0.8133,0.8127,0.8782,0.1883,0.8158,0.0026,0.0496
+RandomForest,0.8975,0.9177,0.8733,0.895,0.959,0.0783,0.895,0.0062,13.5893
+SVM (RBF),0.8475,0.8458,0.85,0.8479,0.9166,0.155,0.8487,0.0073,0.1464
+XGBoost,0.8975,0.9177,0.8733,0.895,0.9594,0.0783,0.8954,0.0112,0.1974

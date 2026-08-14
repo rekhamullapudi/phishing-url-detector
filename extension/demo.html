@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Phishing Detector — Demo Tester</title>
+  <style>
+    body { font: 15px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 680px;
+           margin: 40px auto; padding: 0 20px; color: #222; }
+    h1 { font-size: 20px; }
+    .sub { color: #777; }
+    input[type=text] { width: 100%; padding: 10px; font-size: 14px; border: 1px solid #ccc;
+      border-radius: 6px; box-sizing: border-box; }
+    .row { display: flex; gap: 8px; margin: 10px 0; }
+    select { padding: 10px; border: 1px solid #ccc; border-radius: 6px; }
+    button { padding: 10px 16px; border: 0; border-radius: 6px; background: #2c3e50;
+      color: #fff; font-weight: 600; cursor: pointer; }
+    .result { margin-top: 16px; padding: 16px; border-radius: 8px; color: #fff; display: none; }
+    .safe { background: #27ae60; } .danger { background: #c0392b; } .warn { background: #e67e22; }
+    .score { font-size: 30px; font-weight: 800; }
+    .meta { font-size: 13px; opacity: .9; margin-top: 6px; }
+    .samples { margin-top: 20px; }
+    .samples code { display: block; background: #f4f4f4; padding: 6px 8px; border-radius: 4px;
+      margin: 4px 0; cursor: pointer; font-size: 12px; word-break: break-all; }
+    .err { color: #c0392b; margin-top: 10px; }
+    label { font-size: 13px; color: #555; }
+  </style>
+</head>
+<body>
+  <h1>Phishing URL Detector — Demo Tester</h1>
+  <p class="sub">Type or paste a URL to score it against the local API
+    (default <code>http://127.0.0.1:8000</code>). This mirrors what the extension
+    popup does for the active tab.</p>
+
+  <label for="api">API URL</label>
+  <input id="api" type="text" value="http://127.0.0.1:8000" />
+
+  <label for="url" style="margin-top:10px;display:block">URL to test</label>
+  <input id="url" type="text" placeholder="https://example.com/login" />
+
+  <div class="row">
+    <select id="model">
+      <option value="auto">Auto (best baseline)</option>
+      <option value="rf">Random Forest</option>
+      <option value="xgb">XGBoost</option>
+      <option value="svm">SVM (RBF)</option>
+      <option value="logreg">Logistic Regression</option>
+      <option value="lstm">Char-LSTM (Deep Learning)</option>
+    </select>
+    <button id="go">Check URL</button>
+  </div>
+
+  <div class="result" id="result">
+    <div class="score" id="score">—</div>
+    <div id="verdict"></div>
+    <div class="meta" id="meta"></div>
+  </div>
+  <div class="err" id="err"></div>
+
+  <div class="samples">
+    <strong>Sample URLs (click to fill):</strong>
+    <code class="samp">https://en.wikipedia.org/wiki/Phishing</code>
+    <code class="samp">https://www.github.com/features</code>
+    <code class="samp">http://192.168.4.11:8080/secure/paypal/login/verify</code>
+    <code class="samp">https://paypal.com@payp4l-secure-login.top/verify?id=deadbeef</code>
+    <code class="samp">http://bit.ly/3xKq9Za</code>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+
+    async function check() {
+      $("err").textContent = "";
+      const api = $("api").value.trim().replace(/\/+$/, "");
+      const url = $("url").value.trim();
+      const model = $("model").value;
+      if (!url) { $("err").textContent = "Enter a URL."; return; }
+      try {
+        const r = await fetch(api + "/predict", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ url, model }),
+        });
+        if (!r.ok) throw new Error("API " + r.status);
+        const v = await r.json();
+        if (v.error) throw new Error(v.error);
+        const box = $("result");
+        box.style.display = "block";
+        const p = v.probability;
+        box.className = "result " + (v.phishing ? "danger" : p >= 0.4 ? "warn" : "safe");
+        $("score").textContent = Math.round(p * 100) + "%  risk";
+        $("verdict").textContent = v.phishing ? "⚠ Likely PHISHING" : "Looks legitimate";
+        $("meta").textContent =
+          `model: ${v.model} · latency: ${v.latency_ms} ms · url: ${v.url}`;
+      } catch (e) {
+        $("result").style.display = "none";
+        $("err").textContent = "Error: " + (e.message || e) +
+          "  (is the API running? `bash api/run.sh`)";
+      }
+    }
+
+    $("go").addEventListener("click", check);
+    $("url").addEventListener("keydown", (e) => { if (e.key === "Enter") check(); });
+    document.querySelectorAll(".samp").forEach((el) =>
+      el.addEventListener("click", () => { $("url").value = el.textContent; check(); })
+    );
+  </script>
+</body>
+</html>

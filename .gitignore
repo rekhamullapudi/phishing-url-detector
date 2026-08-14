@@ -1,0 +1,29 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.DS_Store
+
+# Trained model artefacts (regenerate with the training scripts).
+# The heavy binaries are ignored; keep the metrics CSVs (see below).
+models/*.pt
+models/*.joblib
+models/*.json
+
+# Results: ignore the large plots, but KEEP the metrics CSVs so the
+# quantitative results are versioned with the repo.
+results/*.png
+!results/*.csv
+
+# Dataset (regenerate with: python data/make_dataset.py)
+data/urls.csv
+data/raw/
+
+# Coursework report deliverables (kept out of the public repo)
+build_report.py
+*.docx
+Project Explainer*.pdf
+Project Report*.pdf
+Email Generator*.pdf

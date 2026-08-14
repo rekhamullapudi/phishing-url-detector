@@ -1,0 +1,2 @@
+model,accuracy,precision,recall,f1,roc_auc,false_positive_rate,latency_ms_per_url
+CharLSTM (DL),0.8717,0.8717,0.8717,0.8717,0.9436,0.1283,1.924

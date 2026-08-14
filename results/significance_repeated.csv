@@ -1,0 +1,18 @@
+level,test,metric,model_a,model_b,statistic,p_value,p_holm,n_blocks,note
+fold,friedman,cv_accuracy,4 baselines,-,14.0204,0.002878,,5,"identical folds, matched blocks"
+fold,wilcoxon,cv_accuracy,LogisticRegression,RandomForest,,0.0625,0.375,5,paired post-hoc (5 folds)
+fold,wilcoxon,cv_accuracy,LogisticRegression,SVM (RBF),,0.0625,0.375,5,paired post-hoc (5 folds)
+fold,wilcoxon,cv_accuracy,LogisticRegression,XGBoost,,0.0625,0.375,5,paired post-hoc (5 folds)
+fold,wilcoxon,cv_accuracy,RandomForest,SVM (RBF),,0.0625,0.375,5,paired post-hoc (5 folds)
+fold,wilcoxon,cv_accuracy,SVM (RBF),XGBoost,,0.0625,0.375,5,paired post-hoc (5 folds)
+fold,wilcoxon,cv_accuracy,RandomForest,XGBoost,,0.875,0.875,5,paired post-hoc (5 folds)
+instance,mcnemar_exact,accuracy,LogisticRegression,RandomForest,"a_only=37,b_only=139",0.0,0.0,1200,paired on shared test set
+instance,mcnemar_exact,accuracy,LogisticRegression,XGBoost,"a_only=40,b_only=142",0.0,0.0,1200,paired on shared test set
+instance,mcnemar_exact,accuracy,RandomForest,SVM (RBF),"a_only=95,b_only=35",0.0,1e-06,1200,paired on shared test set
+instance,mcnemar_exact,accuracy,SVM (RBF),XGBoost,"a_only=40,b_only=100",0.0,3e-06,1200,paired on shared test set
+instance,mcnemar_exact,accuracy,LogisticRegression,CharLSTM (DL),"a_only=48,b_only=108",2e-06,1e-05,1200,paired on shared test set
+instance,mcnemar_exact,accuracy,LogisticRegression,SVM (RBF),"a_only=27,b_only=69",2.1e-05,0.000107,1200,paired on shared test set
+instance,mcnemar_exact,accuracy,RandomForest,CharLSTM (DL),"a_only=106,b_only=64",0.001586,0.006342,1200,paired on shared test set
+instance,mcnemar_exact,accuracy,XGBoost,CharLSTM (DL),"a_only=109,b_only=67",0.001914,0.006342,1200,paired on shared test set
+instance,mcnemar_exact,accuracy,SVM (RBF),CharLSTM (DL),"a_only=49,b_only=67",0.114083,0.228166,1200,paired on shared test set
+instance,mcnemar_exact,accuracy,RandomForest,XGBoost,"a_only=24,b_only=24",1.0,1.0,1200,paired on shared test set

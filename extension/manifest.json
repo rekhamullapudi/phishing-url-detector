@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Phishing URL Detector (Research Prototype)",
+  "version": "1.0.0",
+  "description": "Real-time phishing URL detection using a local LSTM / ML inference API. University research prototype.",
+  "permissions": [
+    "tabs",
+    "activeTab",
+    "webNavigation",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:8000/*",
+    "http://localhost:8000/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Phishing URL Detector",
+    "default_badge_background_color": "#c0392b"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "css": ["warning.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
